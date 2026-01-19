@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>About Us</title>
+    <style>
+           footer{
+        
+         position: fixed;
+         bottom: 0;
+         left: 0;
+         width: 100%;
+         background-color: lightblue;
+         text-align: center;
+         padding: 10px 0;
+         z-index: 999; 
+    }
+            .navbar {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      padding: 15px 40px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+      transition: all 0.3s ease;
+    }
+    .frm{
+      font-size: 50px;
+    }
+       footer{
+        
+         position: fixed;
+         bottom: 0;
+         left: 0;
+         width: 100%;
+         background-color: lightblue;
+         text-align: center;
+         padding: 10px 0;
+         z-index: 999; 
+    } 
+        .navbar.scrolled {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: black;
+    }
+
+    .menu {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .menu li a {
+      text-decoration: none;
+      color: black;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .menu li a:hover {
+      color: #007bff;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      color: black;
+      cursor: pointer;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 48px;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+    }
+
+    .carousel-inner img {
+      width: 100%;
+      max-height: 600px;
+      object-fit: cover;
+      border-radius: 55px;
+      margin: 20px auto;
+      display: block;
+    }
+
+    .bg-1 {
+      background-color: rgb(251, 251, 251);
+      color: rgb(13, 5, 5);
+      border-radius: 45px;
+      
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: lightblue;
+      text-align: center;
+      padding: 10px 0;
+      z-index: 999;
+    }
+  
+
+    @media (max-width: 768px) {
+      .menu {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: white;
+        text-align: center;
+        display: none;
+      }
+
+      .menu.open {
+        display: flex;
+      }
+
+      .menu li {
+        padding: 15px 0;
+        border-top: 1px solid #eee;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    } 
+    </style>
+</head>
+<body>
+  <br><br>
+       <!-- navbar section -->
+      <nav class="navbar" id="navbar">
+  <div class="logo"><i class="fa-solid fa-book"></i></div>
+  <ul class="menu" id="menu">
+    <li><a href="{% url 'home' %}">Home</a></li>
+    <li><a href="{% url 'aboutus' %}">About Us</a></li>
+    <li><a href="{% url 'login_page' %}">Login</a></li>
+    <li><a href="{% url 'signuppage' %}">Signup</a></li>
+  </ul>
+  <div class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></div>
+</nav> 
+
+       <div class="container bg-2"><br><br>
+        <div class="container-fluid bg-3">
+        <center><i class="fa-solid fa-book"></i></center>
+        </div>
+        <h2 align="center"> About Us</h2><br>
+        <p> Our company is guided in  four principles.Customer obsession rather than competitor focus, passion for invention, commitment to operational excellence, and long-term thinking. We strive to be Earth’s most customer-centric company, Earth’s best employer, and Earth’s safest place to work.</p>
+        <br>
+       <h2 align="center">What we do</h2>
+       <p>Although our business has evolved over the years, one constant is customers’ desire for lower prices, better selection, and convenient services. Today,shoppers can find what they’re looking for online and in person. From delivering fresh produce to their doorstep to creating and distributing movies, music, and more, we are always finding new ways to delight our customers.</p>
+       </div>
+       
+       <div class="container bg-1"><br>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4">
+            <div class="col">
+                <div class="card ">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title">E-Commerce Business</h5>
+                    <p class="card-text"> 
+                    <br>Our company is the world’s most comprehensive and broadly adopted cloud, with more than 240 fully featured services. Millions of customers—including the fastest-growing startups, largest enterprises, and leading government agencies—are using our ideas to lower costs, increase security, become more agile, and innovate faster.
+                  </p>
+                    
+                    <p class="card-text"><small class="text-muted"></small></p>
+                </div>
+                </div>
+            </div>
+
+              <div class="col">
+                  <div class="card ">
+                      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" class="card-img-top">
+                  <div class="card-body">
+                      <h5 class="card-title">Artificial Intelligence</h5>
+                      <p class="card-text"> 
+                      <br>We’ve long believed that AI will transform every customer experience and industry. Whether you are shopping for products, asking Alexa a question, or one of the more than 100,000 enterprise customers using AI and machine learning services offered through our services, check out how we’re innovating with AI.
+                    </p>
+                      <p class="card-text"><small class="text-muted"></small></p>
+                  </div>
+                  </div>
+              </div>
+              <div class="col">
+                <div class="card ">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title">Our Devices and Services</h5>
+                    <p class="card-text"> 
+                    <br>Every day, we invent on behalf of our customers, partners, and communities. We are focused on delivering a constellation of devices, services, and experiences that empower our customers to stay connected, safe, informed, productive, educated, and entertained. Our customers inspire us, and they’ve been at the heart of how we invent and evolve our products.
+
+                  </p>
+                    <p class="card-text"><small class="text-muted"></small></p>
+                </div>
+                </div>
+            </div>
+
+            </div><br><br>
+        <h2 align="center">Leadership Principles</h2>
+        <p>Our Leadership Principles are more than inspirational wall hangings. The 16 principles guide our discussions and decisions every day.
+          We are honoured to be recognised for the work we do on behalf of our customers, employees, and communities every day.
+        </p>
+        <br><br><br><br><br>
+       </div>
+        <footer>
+        <p class="text-center">2025 All rights reserved</p>
+    </footer>
+            <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const navbar = document.getElementById("navbar");
+    const menu = document.getElementById("menu");
+    const toggle = document.getElementById("menu-toggle");
+
+    // Scroll effect
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+
+    // Toggle mobile menu
+    if (toggle && menu) {
+      toggle.addEventListener("click", () => {
+        menu.classList.toggle("open");
+      });
+    }
+  });
+</script>
+</body>
+</html>

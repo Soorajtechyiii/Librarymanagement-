@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Edit User</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    padding-bottom: 100px; /* Prevent content from hiding behind footer */
+  }
+
+  .container {
+    max-width: 700px;
+    background-color: #fff;
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: rgb(160, 183, 191);
+  }
+
+  h4, label {
+    color: #343a40;
+  }
+
+  input.form-control {
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    padding: 10px;
+    transition: border-color 0.3s ease-in-out;
+  }
+
+  input.form-control:focus {
+    border-color: #007bff;
+    box-shadow: none;
+  }
+
+  .btn-primary {
+    background-color: #007bff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+  }
+
+  .btn-primary:hover {
+    background-color: #0056b3;
+  }
+
+  .btn-warning {
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    color: #fff;
+  }
+
+  .btn-warning:hover {
+    background-color: #e69500;
+  }
+
+  .text-danger {
+    font-size: 0.9rem;
+    margin-top: 4px;
+  }
+
+  footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: lightblue;
+    text-align: center;
+    padding: 10px 0;
+    z-index: 999;
+    box-shadow: 0 -2px 6px rgba(0,0,0,0.1);
+  }
+
+  .navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .alert {
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 576px) {
+    .container {
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .navbar-nav {
+      text-align: center;
+    }
+  }
+    footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: lightblue;
+        text-align: center;
+        padding: 10px 0;
+        z-index: 999; 
+    }
+</style>
+<script>
+$(document).ready(function() {
+    $('#editUserForm').submit(function(e) {
+        e.preventDefault();
+        let valid = true;
+        $('small').text('');
+
+        // First name
+        if ($('#first_name').val().trim() === '') {
+            $('#firstNameError').text('First name is required.');
+            valid = false;
+        }
+
+        // Last name
+        if ($('#last_name').val().trim() === '') {
+            $('#lastNameError').text('Last name is required.');
+            valid = false;
+        }
+
+        // Email
+        let email = $('#email').val().trim();
+        let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            $('#emailError').text('Invalid email format.');
+            valid = false;
+        }
+
+        // Phone number
+        let phone = $('#phone_number').val().trim();
+        let phoneRegex = /^\d{10}$/;
+        if (!phoneRegex.test(phone)) {
+            $('#phoneError').text('Phone number must be 10 digits.');
+            valid = false;
+        }
+
+        // Password validation
+        let password = $('#password').val().trim();
+        let confirmPassword = $('#confirm_password').val().trim();
+        if (password !== '') {
+            let passwordRegex = /^(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/;
+            if (!passwordRegex.test(password)) {
+                $('#passwordError').text('Password must be at least 8 characters, include 1 number and 1 special character.');
+                valid = false;
+            }
+            if (password !== confirmPassword) {
+                $('#confirmPasswordError').text('Passwords do not match.');
+                valid = false;
+            }
+        }
+
+        // Age
+        let age = $('#age').val().trim();
+        if (isNaN(age) || age < 10 || age > 100) {
+            alert('Please enter a valid age between 10 and 100.');
+            valid = false;
+        }
+
+        if (valid) {
+            $.ajax({
+                url: '{% url "check_user_exists" %}',
+                type: 'POST',
+                data: {
+                    'username': $('#username').val().trim(),
+                    'email': email,
+                    'phone_number': phone,
+                    'current_user_id': '{{user.id}}',
+                    'csrfmiddlewaretoken': '{{ csrf_token }}'
+                },
+                success: function(response) {
+                    if (response.username_exists) {
+                        $('#usernameError').text('Username already exists.');
+                        valid = false;
+                    }
+                    if (response.email_exists) {
+                        $('#emailError').text('Email already exists.');
+                        valid = false;
+                    }
+                    if (response.phone_exists) {
+                        $('#phoneError').text('Phone number already exists.');
+                        valid = false;
+                    }
+                    if (valid) {
+                        $('#editUserForm')[0].submit();
+                    }
+                }
+            });
+        }
+    });
+});
+</script>
+
+<body>
+<!-- navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <a class="navbar-brand"><i class="fa-solid fa-book"></i></a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+          <li class="nav-item active">
+        <a class="nav-link" href="{% url 'userhome' %}">Home</a>
+    </li>  
+      <li class="nav-item active">
+        <a class="nav-link" href="{% url 'edituser' user.id %}">Edit profile</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'search_books' %}">Books</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'rental_history' %}">Book Rental</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'view_cart' %}">Add to cart <b class="text-primary">{% if cart_count > 0 %} ({{ cart_count }})   {% endif %} </b></a>
+      </li>
+             <li class="nav-item">
+        <a class="nav-link" href="{% url 'user_notifications' %}">
+  Notifications 
+  {% if notification_count %}
+    <b class="text-primary">({{ notification_count|add:"-1" }})</b>
+  {% endif %}
+</a>
+      </li>
+            <li class="nav-item">
+        <a class="nav-link" href="{% url 'user_purchase_history' %}">Purchase details</a>
+      </li>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-danger" href="{% url 'logout_user' %}">Logout</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- form -->
+<div class="container mt-4">
+    {% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+            {{ message }}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    {% endfor %}
+    {% endif %}
+    
+    <form id="editUserForm" action="{% url 'edituserdetails' user.id %}" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h3 class="text-center">EDIT PROFILE</h3>
+        <div class="form-group">
+            <br>
+            <label>Username:</label>
+            <input type="text" class="form-control" name="username" id="username" required value="{{user.username}}">
+            <small id="usernameError" class="text-danger"></small>
+        </div>
+
+        <div class="form-group">
+            <label>Firstname:</label>
+            <input type="text" class="form-control" name="first_name" id="first_name" required value="{{user.first_name}}">
+            <small id="firstNameError" class="text-danger"></small>
+        </div>
+
+        <div class="form-group">
+            <label>Lastname:</label>
+            <input type="text" class="form-control" name="last_name" id="last_name" required value="{{user.last_name}}">
+            <small id="lastNameError" class="text-danger"></small>
+        </div>
+
+        <div class="form-group">
+            <label>E-mail:</label>
+            <input type="email" class="form-control" name="email" id="email" required value="{{user.email}}">
+            <small id="emailError" class="text-danger"></small>
+        </div>
+
+        <div class="form-group">
+            <label>Age:</label>
+            <input type="number" class="form-control" name="age" id="age" required value="{{user.age}}">
+        </div>
+
+        <div class="form-group">
+            <label for="">Address:</label>
+            <input type="text" class="form-control" name="add" id="" required value="{{user.address}}">
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number:</label>
+            <input type="tel" class="form-control" name="phone_number" id="phone_number" required value="{{user.phone_number}}">
+            <small id="phoneError" class="text-danger"></small>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">RESET</button>
+        <br>
+        <center><a href="{% url 'reset_password' user.id %}"><button type="button" class="btn btn-warning btn-block">Reset Password </button></a></center>
+
+        
+        <div id="reset-section" style="display: none;">
+        <div class="form-group">
+            <label><b>New Password:</b></label>
+            <input type="password" class="form-control" name="password" id="password" placeholder="Leave blank to keep current password">
+            <small id="passwordError" class="text-danger"></small>
+        </div>
+        
+        
+        <div class="form-group">
+            <label><b>Confirm New Password:</b></label>
+            <input type="password" class="form-control" name="confirm_password" id="confirm_password" placeholder="Re-enter new password">
+            <small id="confirmPasswordError" class="text-danger"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">RESET</button>
+    </form>
+</div>
+</div>
+
+
+<!-- footer -->
+<br><br><br><br><br><br>
+<footer>
+    <p class="text-center">2025 All rights reserved</p>
+</footer>
+</body>
+</html>

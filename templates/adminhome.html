@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    body {
+      padding-bottom: 70px;
+      background-color: #e9f1f7;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: lightblue;
+      text-align: center;
+      padding: 10px 0;
+      z-index: 999;
+    }
+
+    .carousel-inner img {
+      width: 100%;
+      max-height: 600px;
+      object-fit: cover;
+      margin: 20px auto;
+      display: block;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+      transition: all 0.3s ease-in-out;
+    }
+
+    /* Login/Register Section */
+    .auth-wrapper {
+      /* background: linear-gradient(to right, #2c5364, #203a43, #0f2027); */
+      padding: 60px 0;
+      margin-top: 60px;
+    }
+
+    .auth-container {
+      width: 90%;
+      max-width: 900px;
+      background: #fff;
+      display: flex;
+      flex-direction: row;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0,0,0,0.2);
+      margin: auto;
+    }
+
+    .login-section, .register-section {
+      flex: 1;
+      padding: 40px;
+      min-height: 400px;
+    }
+
+    .login-section {
+      background: #fff;
+    }
+
+    .login-section h2 {
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    .login-section input {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .login-section button {
+      width: 100%;
+      background: #007bff;
+      border: none;
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .login-section a {
+      display: block;
+      margin-top: 10px;
+      text-align: right;
+      color: #007bff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .register-section {
+      background: linear-gradient(135deg, #00b4db, #0083b0);
+      color: white;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-left:20px ;
+      border-collapse: collapse;
+    }
+
+    .register-section h2 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .register-section p {
+      font-size: 16px;
+      margin-bottom: 20px;
+      padding: 0 10px;
+    }
+
+    .register-section button {
+      background: white;
+      color: #0083b0;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .auth-container {
+        flex-direction: column;
+      }
+
+      .login-section, .register-section {
+        padding: 25px;
+        text-align: center;
+      }
+
+      .login-section a {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .login-section h2, .register-section h2 {
+        font-size: 20px;
+      }
+
+      .login-section input, .login-section button, .register-section button {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <a class="navbar-brand"><i class="fa-solid fa-book"></i></a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item"><a class="nav-link" href="{% url 'adminhome' %}">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'book' %}">Book</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'showbook' %}">Book Details</a></li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'adminapproval' %}">Approval 
+          <b class="text-primary">{% if approve > 0 %} ({{ approve }}) {% endif %}</b>
+        </a>
+      </li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'adminuser' %}">User</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'rental_display' %}">Rental History</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'admin_notifications' %}">Notifications <b class="text-primary">({{ notification_count }})</b></a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'purchase_history' %}">Purchase History</a></li>
+      <li class="nav-item"><a class="nav-link text-danger" href="{% url 'logout_admin' %}">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Carousel -->
+<div class="container-fluid">
+  <div class="carousel slide" data-ride="carousel" id="demo1">
+    <ul class="carousel-indicators">
+      <li data-target="#demo1" data-slide-to="0" class="active"></li>
+    </ul>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="https://images.pexels.com/photos/2041540/pexels-photo-2041540.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Banner">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Project Overview Section -->
+<div class="container mt-5 mb-5">
+  <h2 class="text-center mb-4">📘 Project Overview</h2>
+  <p class="text-center text-muted mb-5">
+    Welcome to the Library Management System Admin Panel. This platform helps manage books, users, rentals, and notifications efficiently.
+  </p>
+
+  <div class="row text-center">
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm h-100 bg-dark text-white">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fas fa-book"></i> Book Management</h5>
+          <p class="card-text">Easily add, update, and delete books from the collection. Monitor book availability and details in real-time.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm h-100 bg-dark text-white">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fas fa-users"></i> User Management</h5>
+          <p class="card-text">Approve new users, view user history, and manage member details for efficient library operation.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm h-100 bg-dark text-white">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fas fa-bell"></i> Notification System</h5>
+          <p class="card-text">Send alerts for due dates, approvals, and purchases. Stay informed about system activities.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Login/Register Section (from the image you uploaded) -->
+<div class="auth-wrapper">
+  <div class="auth-container">
+    <!-- Login -->
+    <div class="login-section"><br><br><br><br>
+      <h2 class="text-center">What we do</h2>
+      <p class="text-center">Approve new users, view user history, and manage member details for efficient library operation.</p>
+    </div>
+
+    <!-- Register -->
+    <div class="register-section">
+      <h2>What we are</h2>
+      <p>We are leading book resources companies with improvised way of Reading books etc</p>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p class="text-center">2025 All rights reserved</p>
+</footer>
+
+</body>
+</html>

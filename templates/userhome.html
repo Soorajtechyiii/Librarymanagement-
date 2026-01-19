@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: lightblue;
+      text-align: center;
+      padding: 10px 0;
+      z-index: 999;
+    }
+    .carousel-inner img {
+      width: 100%;
+      max-height: 600px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <a class="navbar-brand"><i class="fa-solid fa-book"></i></a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'edituser' user.id %}">Edit profile</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'search_books' %}">Books</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'rental_history' %}">Book Rental</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'view_cart' %}">
+        Add to cart <b class="text-primary">{% if cart_count > 0 %} ({{ cart_count }}) {% endif %}</b></a></li>
+      <li class="nav-item">
+      <a class="nav-link" href="{% url 'user_notifications' %}">
+       Notifications 
+      <b class="text-primary">{% if notification_count > 0 %}({{ notification_count|add:"-1" }}) {% endif %}</b>
+    </a>
+    </b>
+  </a>
+</li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'user_purchase_history' %}">Purchase details</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'game_page' %}"><i class="fa-solid fa-gamepad"></i>  Game center</a></li>
+      <li class="nav-item"><a class="nav-link text-danger" href="{% url 'logout_user' %}">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Alert messages -->
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<!-- Carousel -->
+<div class="carousel slide" data-ride="carousel" id="demo1">
+  <ul class="carousel-indicators">
+    <li data-target="#demo1" data-slide-to="0" class="active"></li>
+    <li data-target="#demo1" data-slide-to="1"></li>
+  </ul>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <div class="carousel-caption d-none d-md-block">
+        <h1>Unlock the secrets of Library</h1>
+        <p>Embark on the journey of discovery and enlightenment</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1631028202307-2f15ee625c40?q=80" alt="">
+    </div>
+    <div class="carousel-item">
+      <div class="carousel-caption d-none d-md-block">
+        <h1>Library management through E-commerce</h1>
+      </div>
+      <img src="https://images.unsplash.com/photo-1743307478164-7895b7eaaeee?q=80" alt="">
+    </div>
+  </div>
+  <a class="carousel-control-prev" href="#demo1" data-slide="prev"><span class="carousel-control-prev-icon"></span></a>
+  <a class="carousel-control-next" href="#demo1" data-slide="next"><span class="carousel-control-next-icon"></span></a>
+</div>
+
+<!-- Book Section -->
+<div class="container mt-5">
+  <h2 class="text-center">Books available</h2>
+  <form method="get" action="{% url 'search_books1' %}" class="mb-4">
+    <div class="input-group" style="max-width: 400px; margin: auto;">
+      <input type="text" name="query" class="form-control" placeholder="Search by title or author" value="{{ request.GET.query }}">
+      <div class="input-group-append">
+        <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i></button>
+      </div>
+    </div>
+  </form>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4">
+    {% for b in book %}
+    <div class="col mb-4">
+      <div class="card">
+        <img src="{{ b.image.url }}" class="card-img-top" alt="{{ b.title }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ b.title }}</h5>
+          <p>Price: ₹{{ b.price }}</p>
+          <p>Author: {{ b.author }}</p>
+          <p>Publisher ID: {{ b.publisher_id }}</p>
+          <p>Stock: {{ b.stock }}</p>
+          <a href="{% url 'rent_book' b.id %}" class="btn btn-warning btn-block">Rent this book</a>
+          <a href="{% url 'add_to_cart' b.id %}" class="btn btn-warning btn-block">Add to cart</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<br><br>
+<!-- Footer -->
+<footer>
+  <p class="text-center">2025 All rights reserved</p>
+</footer>
+</body>
+</html>
